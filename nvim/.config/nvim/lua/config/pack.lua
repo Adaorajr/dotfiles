@@ -10,7 +10,7 @@ vim.pack.add({
   { src = "https://github.com/nvim-tree/nvim-web-devicons" },
   { src = "https://github.com/nvim-neo-tree/neo-tree.nvim", version = "v3.x" },
   { src = "https://github.com/rose-pine/neovim", name = "rose-pine" },
-  { src = "https://github.com/nvim-telescope/telescope.nvim" },
+  { src = "https://github.com/nvim-telescope/telescope.nvim", version = "0.1.8" },
   { src = "https://github.com/tpope/vim-fugitive" },
 })
 

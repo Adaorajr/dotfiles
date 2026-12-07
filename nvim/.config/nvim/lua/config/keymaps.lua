@@ -1,5 +1,5 @@
 vim.g.mapleader = " "
-vim.keymap.set("n", "<leaderpv", vim.cmd.Ex)
+vim.keymap.set("n", "<leader>pv", vim.cmd.Ex)
 vim.keymap.set({ "n", "i", "v", "c", "s", "o" }, "<C-c>", "<Esc>", { desc = "Escape" })
 vim.keymap.set("n", "gd", function()
   for _, client in ipairs(vim.lsp.get_clients({ bufnr = 0 })) do
@@ -10,12 +10,7 @@ vim.keymap.set("n", "gd", function()
   end
   vim.cmd("normal! gd")
 end, { desc = "Go to definition" })
-vim.keymap.set("n", "<leader>pf", function()
-  require("telescope.builtin").find_files({ previewer = false })
-end, { desc = "Find files" })
-vim.keymap.set("n", "<leader>fg", function()
-  require("telescope.builtin").live_grep()
-end, { desc = "Find text in project" })
+vim.keymap.set("n", "<leader>t", "<cmd>belowright split | terminal<CR>", { desc = "Terminal below" })
 vim.keymap.set("n", "<leader>gs", "<cmd>Git<CR>", { desc = "Git status" })
 
 vim.keymap.set("x", "p", [["_dP]], { desc = "Paste over selection without losing yanked text" })

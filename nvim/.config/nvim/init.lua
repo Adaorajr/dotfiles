@@ -4,4 +4,4 @@ require("config.autocmds")
 require("config.pack")
 
 vim.cmd.colorscheme("vim")
-vim.cmd("syntax on")
+vim.cmd("syntax off")

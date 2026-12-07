@@ -14,4 +14,10 @@ vim.diagnostic.config({
   update_in_insert = false,
 })
 
-vim.opt.guicursor = "n-v-c-sm:block,i-ci-ve:block,r-cr-o:hor20"
+vim.opt.guicursor = ""
+
+vim.opt.signcolumn = "no"
+vim.opt.relativenumber = false
+vim.opt.wrap = false
+vim.opt.smartindent = true
+vim.opt.termguicolors = true
