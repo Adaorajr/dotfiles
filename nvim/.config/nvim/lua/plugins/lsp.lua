@@ -1,44 +1,23 @@
-return {
-  {
-    "williamboman/mason.nvim",
-    config = function()
-      require("mason").setup({
-        registries = {
-          "github:Crashdummyy/mason-registry",
-          "github:mason-org/mason-registry",
-        },
-      })
-    end,
+require("mason").setup({
+  registries = {
+    "github:Crashdummyy/mason-registry",
+    "github:mason-org/mason-registry",
   },
+})
 
-  {
-    "williamboman/mason-lspconfig.nvim",
-    dependencies = { "williamboman/mason.nvim" },
-    config = function()
-      require("mason-lspconfig").setup({
-        ensure_installed = {
-          "lua_ls",
-        },
-      })
-    end,
+require("mason-lspconfig").setup({
+  ensure_installed = {
+    "lua_ls",
+    "ts_ls",
+    "pyright",
   },
+})
 
-  {
-    "neovim/nvim-lspconfig",
-    dependencies = {
-      "mason-lspconfig.nvim",
-      "hrsh7th/cmp-nvim-lsp",
-    },
-    config = function()
-      local capabilities = require("cmp_nvim_lsp").default_capabilities()
+local capabilities = require("cmp_nvim_lsp").default_capabilities()
 
-      -- Lua LSP (Neovim 0.11+ API)
-      vim.lsp.config("lua_ls", {
-        capabilities = capabilities,
-      })
-
-      vim.lsp.enable("lua_ls")
-    end,
-  },
-}
-
+for _, server in ipairs({ "lua_ls", "ts_ls", "pyright" }) do
+  vim.lsp.config(server, {
+    capabilities = capabilities,
+  })
+  vim.lsp.enable(server)
+end
